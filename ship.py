@@ -3,11 +3,12 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
+    from arsenal import Arsenal 
 
 class Ship:
     """A class to manage the ship."""
         
-    def __init__(self, game: 'AlienInvasion'):
+    def __init__(self, game: 'AlienInvasion', arsenal:'Arsenal'):
 
         """Initialize the ship and set its starting position."""
         self.game = game
@@ -30,21 +31,33 @@ class Ship:
         # Replace the vertical movement to an horizontal movement variables 
         self.moving_up = False  
         self.moving_down = False
-        self.y = float(self.rect.y)  # Store a decimal value for the ship's horizontal position
+        self.y = float(self.rect.y)  # Store a decimal value for the ship's vertical position
+        self.arsenal = arsenal # Reference to the ship's arsenal for firing bullets
 
 
     def update(self):
         """Update the ship's vertical position based on movement flags."""
         #updating the position of the ship 
+        self._update_ship_movement()
+        self.arsenal.update_arsenal()  # Update the position of bullets in the arsenal
+
+
+    def _update_ship_movement(self):
         temp_speed = self.settings.ship_speed
 
         if self.moving_up and self.rect.top > 0:
             self.y -= temp_speed
         if self.moving_down and self.rect.bottom < self.boundaries.bottom:
-            self.y += temp_speed
+            self.y += temp_speed # Update rect object from self.x
 
-        self.rect.y = self.y  # Update rect object from self.x
+        self.rect.y = self.y 
+
 
     def draw(self):
         """Draw the ship at its current location."""
+        self.arsenal.draw()  # Draw all bullets in the arsenal
         self.screen.blit(self.image, self.rect)
+
+    def fire(self):
+        """Fire a bullet if limit not reached yet."""
+        return self.arsenal.fire_bullet()
