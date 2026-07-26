@@ -13,7 +13,7 @@ class Ship:
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
-        self.screen_rect = self.screen.get_rect()
+        self.boundaries = self.screen.get_rect()
         
 
         # Load the ship image and get its rect.
@@ -26,7 +26,24 @@ class Ship:
         self.rect = self.image.get_rect()
         
         # Start each new ship on the left center of the screen.
-        self.rect.midleft = self.screen_rect.midleft
+        self.rect.midleft = self.boundaries.midleft
+        # Replace the vertical movement to an horizontal movement variables 
+        self.moving_up = False  
+        self.moving_down = False
+        self.y = float(self.rect.y)  # Store a decimal value for the ship's horizontal position
+
+
+    def update(self):
+        """Update the ship's vertical position based on movement flags."""
+        #updating the position of the ship 
+        temp_speed = self.settings.ship_speed
+
+        if self.moving_up and self.rect.top > 0:
+            self.y -= temp_speed
+        if self.moving_down and self.rect.bottom < self.boundaries.bottom:
+            self.y += temp_speed
+
+        self.rect.y = self.y  # Update rect object from self.x
 
     def draw(self):
         """Draw the ship at its current location."""
