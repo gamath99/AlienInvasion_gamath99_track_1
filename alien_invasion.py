@@ -1,3 +1,10 @@
+"""
+Updated version of Alien Invasion
+Gama MATHURIN
+Alien invasion game consist of a multi level game where a ship have to destroy an alien fleet. 
+The tutorial file and repo have been update in order to change the mechanics of the game. 
+7/26/2026
+"""
 import sys
 import pygame
 from settings import Settings
