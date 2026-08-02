@@ -37,6 +37,10 @@ class AlienInvasion:
         pygame.mixer.init()  # Initialize the mixer module for sound
         self.laser_sound = pygame.mixer.Sound(self.settings.laser_sound)  # Load the laser sound
         self.laser_sound.set_volume(0.7)  # Set the volume for the laser sound
+        
+        self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)  # Load the impact sound
+        self.impact_sound.set_volume(0.7)  # Set the volume for the impact sound
+
 
         self.ship = Ship(self, Arsenal(self))
         self.alien_fleet =Alienfleet(self)  # Create an instance of the Alienfleet class
@@ -63,6 +67,16 @@ class AlienInvasion:
             self._reset_level() 
             # the ship to recenter
             # subtract one life if possible 
+            
+     #check collisions for alien and bottom of screen
+        if self.alien_fleet.check_fleet_left():
+            self._reset_level()
+
+        #check collisions of projectiles and aliens 
+        collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
+        if collisions:
+            self.impact_sound.play()    
+            self.impact_sound.fadeout(500)
 
 
        

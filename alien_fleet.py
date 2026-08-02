@@ -140,3 +140,13 @@ class Alienfleet:
         alien:'Alien'
         for alien in self.fleet:
             alien.draw_alien()  # Call the draw method for each alien
+            
+    def check_collisions(self, other_group):
+        return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
+    
+    def check_fleet_left(self):
+        alien: Alien
+        for alien in self.fleet:
+            if alien.rect.left >= self.settings.screen_w:
+                return True
+        return False

@@ -27,6 +27,7 @@ class Settings:
 
         self.bullet_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'laserBlast.png'
         self.laser_sound = pathlib.Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
+        self.impact_sound = pathlib.Path.cwd() / 'Assets' / 'sound' / 'impactSound.mp3'
         self.bullet_speed = 7
         self.bullet_w = 60
         self.bullet_h = 10
@@ -35,9 +36,9 @@ class Settings:
         self.alien_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
         self.alien_w = 40
         self.alien_h = 40
-        self.fleet_speed = 4.0        
+        self.fleet_speed = 2        
         self.fleet_direction = 1  # 1 represents down; -1 represents up 
-        self.fleet_drop_speed = 10 # How quickly the fleet drops down when it hits the top or bottom edge
+        self.fleet_drop_speed = 40 # How quickly the fleet drops down when it hits the top or bottom edge
         #alien fleet settings
         self.fleet_horizontal_spacing = 25  # Horizontal spacing between aliens in the fleet
         self.fleet_vertical_spacing = 25   # Vertical spacing between aliens in the fleet
