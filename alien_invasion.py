@@ -3,6 +3,7 @@ Updated version of Alien Invasion
 Gama MATHURIN
 Alien invasion game consist of a multi level game where a ship have to destroy an alien fleet. 
 The tutorial file and repo have been update in order to change the mechanics of the game. 
+Main file to run the game and manage the game assets and behavior.
 7/26/2026
 """
 import sys
@@ -51,9 +52,26 @@ class AlienInvasion:
 
             self.ship.update()
             self.alien_fleet.update_fleet()  # Update the fleet of aliens
+            self._check_collisions()
             # Make the most recently drawn screen visible.
             self._update_screen()
             self.clock.tick(self.settings.FPS) 
+            
+    def _check_collisions(self):
+        #check collision for ship 
+        if self.ship.check_collisions(self.alien_fleet.fleet):
+            self._reset_level() 
+            # the ship to recenter
+            # subtract one life if possible 
+
+
+       
+        
+    
+    def _reset_level(self):
+        self.ship.arsenal.arsenal.empty()
+        self.alien_fleet.fleet.empty()
+        self.alien_fleet.create_fleet()
 
     def _update_screen(self):
         self.screen.blit(self.bg, (0, 0))

@@ -3,6 +3,7 @@ Updated version of Alien Invasion
 Gama MATHURIN
 Alien invasion game consist of a multi level game where a ship have to destroy an alien fleet. 
 The tutorial file and repo have been update in order to change the mechanics of the game. 
+main file to contain the Ship class which is used to create and manage the ship in the game.
 7/26/2026
 """
 import pygame
@@ -34,12 +35,15 @@ class Ship:
         self.rect = self.image.get_rect()
         
         # Start each new ship on the left center of the screen.
-        self.rect.midleft = self.boundaries.midleft
-        # Replace the vertical movement to an horizontal movement variables 
         self.moving_up = False  
         self.moving_down = False
-        self.y = float(self.rect.y)  # Store a decimal value for the ship's vertical position
-        self.arsenal = arsenal # Reference to the ship's arsenal for firing bullets
+        self._center_ship()  # Store a decimal value for the ship's vertical position
+        self.arsenal = arsenal 
+
+    def _center_ship(self):
+        self.rect.midleft = self.boundaries.midleft
+        # Replace the vertical movement to an horizontal movement variables 
+        self.y = float(self.rect.y)# Reference to the ship's arsenal for firing bullets
 
 
     def update(self):
@@ -68,3 +72,11 @@ class Ship:
     def fire(self):
         """Fire a bullet if limit not reached yet."""
         return self.arsenal.fire_bullet()
+    
+    
+    def check_collisions(self, other_group):
+        if pygame.sprite.spritecollideany(self, other_group):
+            self._center_ship()
+            return True
+        
+        return False

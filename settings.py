@@ -3,6 +3,7 @@ Updated version of Alien Invasion
 Gama MATHURIN
 Alien invasion game consist of a multi level game where a ship have to destroy an alien fleet. 
 The tutorial file and repo have been update in order to change the mechanics of the game. 
+Main file to contain the Settings class which is used to store all settings for Alien Invasion.
 7/26/2026
 """
 import pathlib
