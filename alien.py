@@ -12,7 +12,7 @@ class Alien(Sprite):
     def __init__(self, fleet: 'Alienfleet', x:float, y:float):
         """Create an alien object on the right side of the screen."""
         super().__init__()              
-        self.game = game = fleet.game
+        self.fleet = fleet
         self.screen = fleet.game.screen
         self.boundaries = fleet.game.screen.get_rect()
         self.settings = fleet.game.settings
@@ -42,11 +42,11 @@ class Alien(Sprite):
         """Move the bullet up the screen."""
         temp_speed = self.settings.fleet_speed
 
-        if self.check_edges():
-            self.settings.fleet_direction *= -1
-            self.x -= self.settings.fleet_drop_speed # alien drops down when it hits the top or bottom edge of the screen
+        #if self.check_edges():
+        #    self.settings.fleet_direction *= -1
+         #   self.x -= self.settings.fleet_drop_speed # alien drops down when it hits the top or bottom edge of the screen
 
-        self.y += temp_speed * self.settings.fleet_direction
+        self.y += temp_speed * self.fleet.fleet_direction
         self.rect.y = self.y  # Update the rect position.
         self.rect.x = self.x  # Update the rect position.
 

@@ -50,7 +50,7 @@ class AlienInvasion:
             self._check_events()
 
             self.ship.update()
-            #self.alien.update() #Update the alien's position
+            self.alien_fleet.update_fleet()  # Update the fleet of aliens
             # Make the most recently drawn screen visible.
             self._update_screen()
             self.clock.tick(self.settings.FPS) 

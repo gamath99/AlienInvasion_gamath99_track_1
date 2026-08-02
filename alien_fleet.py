@@ -96,6 +96,35 @@ class Alienfleet:
         new_alien = Alien(self, current_x, current_y)
 
         self.fleet.add(new_alien)  # Add the new alien to the fleet group
+        
+    def _check_fleet_edges(self):
+        alien: Alien
+        for alien in self.fleet.sprites():
+
+            reached_bottom = (
+                self.fleet_direction > 0
+                and alien.rect.bottom >= self.game.screen.get_rect().bottom
+            )
+
+            reached_top = (
+                self.fleet_direction < 0
+                and alien.rect.top <= self.game.screen.get_rect().top
+            )
+
+            if reached_bottom or reached_top:
+                self._drop_alien_fleet()
+                self.fleet_direction *= -1
+                break
+
+    def _drop_alien_fleet(self):
+        for alien in self.fleet.sprites():
+            alien.x -= self.fleet_drop_speed
+            alien.rect.x = round(alien.x)
+
+    def update_fleet(self):
+        self._check_fleet_edges()
+        self.fleet.update()  # Update the position of all aliens in the fleet
+
     
     def draw(self):
         """Draw all aliens in the fleet."""
