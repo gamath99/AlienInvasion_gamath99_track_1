@@ -21,7 +21,7 @@ class Alien(Sprite):
             (self.settings.alien_w, self.settings.alien_h)
             )
 
-        self.image = pygame.transform.flip(self.image, True, False)  # Flip the alien image horizontally
+        self.image = pygame.transform.rotate(self.image, 270)  # rotate the alien image horizontally
 
         # Create an alien rect at (0, 0) and then set correct position.
         self.rect = self.image.get_rect()
@@ -29,19 +29,33 @@ class Alien(Sprite):
         self.rect.y = int(y)
 
         self.x = float(self.rect.x)  # Store the alien's position as a decimal value.
+        self.y = float(self.rect.y)  # Store the alien's position as a decimal value.
         
         
-        # Store the alien's position as a decimal value.
-       #self.y = float(self.rect.y)
-
     
 
     def update(self):
-        """Move the alien horizontally toward the left."""
+           
+        """Move the alien down the screen."""
+       
+        """Move the bullet up the screen."""
+        temp_speed = self.settings.fleet_speed
 
-        self.x -= self.settings.fleet_speed
-        self.rect.x = int(self.x)
+        if self.check_edges():
+            self.settings.fleet_direction *= -1
 
+        self.y += temp_speed * self.settings.fleet_direction
+        self.rect.y = self.y  # Update the rect position.
+
+    def check_edges(self):
+        """Return True if alien is at edge of screen."""
+        if self.rect.top <= self.boundaries.top or self.rect.bottom >= self.boundaries.bottom:
+            return True
+        
+        return(self.rect.top <= self.boundaries.top  or self.rect.bottom >= self.boundaries.bottom
+            )
+        
+        
     def draw_alien(self):
         """Draw the alien to the screen."""
         self.screen.blit(self.image, self.rect)

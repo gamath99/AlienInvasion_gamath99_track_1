@@ -32,6 +32,7 @@ class Settings:
         self.bullet_amount = 5
 
         self.alien_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
-        self.alien_w = 60
-        self.alien_h = 50
-        self.fleet_speed = 1.0
+        self.alien_w = 40
+        self.alien_h = 40
+        self.fleet_speed = 1.0        
+        self.fleet_direction = 1  # 1 represents down; -1 represents up 
