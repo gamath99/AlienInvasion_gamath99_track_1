@@ -9,10 +9,12 @@ Main file to run the game and manage the game assets and behavior.
 import sys
 import pygame
 from settings import Settings
+from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
 from alien import Alien
 from alien_fleet import Alienfleet
+from time import sleep
 
 class AlienInvasion:
     """Overall class to manage game assets and behavior."""
@@ -21,6 +23,7 @@ class AlienInvasion:
         """Initialize the game, and create game resources."""
         pygame.init()
         self.settings = Settings()
+        self.game_stats = GameStats(self.settings.starting_ship_count)
 
         self.screen = pygame.display.set_mode((self.settings.screen_w, self.settings.screen_h))
         pygame.display.set_caption(self.settings.name)
@@ -45,18 +48,19 @@ class AlienInvasion:
         self.ship = Ship(self, Arsenal(self))
         self.alien_fleet =Alienfleet(self)  # Create an instance of the Alienfleet class
         self.alien_fleet.create_fleet()  # Create the initial fleet of aliens
-        #self.alien = Alien(self, self.settings.screen_w - self.settings.alien_w - 40, 
-         #                  self.settings.screen_h // 2 )  # Create an alien at the right side of the screen
-
+        self.game_active = True  # Flag to track if the game is active or paused
+        
     def run_game(self):
         """Start the main loop for the game."""
+        #Game loop to run the game until the user quits
         while self.running:
             # Watch for keyboard and mouse events.
             self._check_events()
-
-            self.ship.update()
-            self.alien_fleet.update_fleet()  # Update the fleet of aliens
-            self._check_collisions()
+            
+            if self.game_active:
+                self.ship.update()
+                self.alien_fleet.update_fleet()  # Update the fleet of aliens
+                self._check_collisions()
             # Make the most recently drawn screen visible.
             self._update_screen()
             self.clock.tick(self.settings.FPS) 
@@ -70,7 +74,7 @@ class AlienInvasion:
             
      #check collisions for alien and bottom of screen
         if self.alien_fleet.check_fleet_left():
-            self._reset_level()
+            self._check_game_status()
 
         #check collisions of projectiles and aliens 
         collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
@@ -79,9 +83,18 @@ class AlienInvasion:
             self.impact_sound.fadeout(500)
             
         if self.alien_fleet.check_destroyed_status():
+            self._check_game_status()
+            
+    def _check_game_status(self):
+        if self.game_stats.ships_left > 0:
+            self.game_stats.ships_left -= 1
             self._reset_level()
+            sleep(0.5)
+        else:
+            self.game_active = False
 
 
+        print(self.game_stats.ships_left)
        
         
     
