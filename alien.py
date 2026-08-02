@@ -12,7 +12,7 @@ class Alien(Sprite):
     def __init__(self, fleet: 'Alienfleet', x:float, y:float):
         """Create an alien object on the right side of the screen."""
         super().__init__()              
-        
+        self.game = game = fleet.game
         self.screen = fleet.game.screen
         self.boundaries = fleet.game.screen.get_rect()
         self.settings = fleet.game.settings
@@ -22,7 +22,7 @@ class Alien(Sprite):
             (self.settings.alien_w, self.settings.alien_h)
             )
 
-        self.image = pygame.transform.rotate(self.image, 270)  # rotate the alien image horizontally
+        self.image = pygame.transform.flip(self.image, True, False)  # rotate the alien image horizontally
 
         # Create an alien rect at (0, 0) and then set correct position.
         self.rect = self.image.get_rect()

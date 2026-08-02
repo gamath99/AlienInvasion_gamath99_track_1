@@ -37,4 +37,14 @@ class Settings:
         self.fleet_speed = 4.0        
         self.fleet_direction = 1  # 1 represents down; -1 represents up 
         self.fleet_drop_speed = 10 # How quickly the fleet drops down when it hits the top or bottom edge
+        #alien fleet settings
+        self.fleet_horizontal_spacing = 25  # Horizontal spacing between aliens in the fleet
+        self.fleet_vertical_spacing = 25   # Vertical spacing between aliens in the fleet
+        
+        self.fleet_top_margin = 50  # Margin from the top edge of the screen for the alien fleet
+        self.fleet_bottom_margin = 50  # Margin from the bottom edge of the screen for the alien fleet
+        self.right_margin = 40  # Margin from the right edge of the screen for the alien fleet
+        
+        self.fleet_screen_fraction = 0.50
+        
         

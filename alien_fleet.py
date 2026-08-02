@@ -23,31 +23,67 @@ class Alienfleet:
     def create_fleet(self):
         """Create a full fleet of aliens."""
         alien_h = self.settings.alien_h
+        alien_w = self.settings.alien_w
         screen_h = self.settings.screen_h
-
-        fleet_h = self.calculate_fleet_size(alien_h, screen_h)
-
-        fleet_vertical_space = fleet_h * alien_h
-        y_offset = int((screen_h - fleet_vertical_space) // 2)  # Center the fleet vertically
+        screen_w = self.settings.screen_w
         
-        current_x = self.settings.screen_w - self.settings.alien_w - 40  # Start from the right side of the screen
+        horizontal_spacing = self.settings.fleet_horizontal_spacing
+        vertical_spacing = self.settings.fleet_vertical_spacing
+        
+        right_margin = self.settings.right_margin
 
-        for row in range(fleet_h):
-            current_y = alien_h * row + y_offset
-            if row % 2 == 0:
-                continue  # Skip every other row for a staggered effect
-                #current_y += alien_h // 2  # Offset every other row for a staggered effect
-            self._create_alien(current_x, current_y)
+        fleet_h, fleet_w = self.calculate_fleet_size(alien_h, screen_h, alien_w, screen_w)
+           
+                
+        half_screen = self.settings.screen_w // 2 # Calculate the vertical center of the screen
+        fleet_vertical_space = (fleet_h * alien_h + (fleet_h -1) * vertical_spacing)  # Total vertical space occupied by the fleet
+        fleet_horizontal_space = (fleet_w * alien_w + (fleet_w - 1) * horizontal_spacing)
+        y_offset = int((screen_h - fleet_vertical_space) // 2)  # Center the fleet vertically
+        x_offset = int(screen_w - fleet_horizontal_space - right_margin)  # Center the fleet horizontally near the right edge
+        
+        # Start from the right side of the screen
+        current_x = self.settings.screen_w - self.settings.alien_w - 40  
+
+        for col in range(fleet_w):
+            for row in range(fleet_h):
+                current_y = (y_offset + row * (alien_h + vertical_spacing))
+                current_x = (x_offset + col *(alien_w + horizontal_spacing))  # Calculate the x position for each alien in the column                
+                
+                self._create_alien(current_x, current_y)
 
            
-    def calculate_fleet_size(self, alien_h, screen_h):
-        fleet_h = (screen_h // alien_h)
+    def calculate_fleet_size(self, alien_h, screen_h, alien_w, screen_w):
         
-        if fleet_h % 2 == 0:
-            fleet_h -= 1  # Ensure an odd number of aliens for symmetry
-        else:
-            fleet_h -= 2  # Adjust to ensure symmetry
-        return fleet_h
+        horizontal_spacing = self.settings.fleet_horizontal_spacing
+        vertical_spacing = self.settings.fleet_vertical_spacing
+
+        
+        available_width = int(
+            screen_w
+            * self.settings.fleet_screen_fraction )
+
+        available_width -= self.settings.right_margin
+
+        available_height = (
+            screen_h
+            - self.settings.fleet_top_margin
+            - self.settings.fleet_bottom_margin)
+
+        fleet_columns = (
+            available_width + horizontal_spacing
+        ) // (
+            alien_w + horizontal_spacing)
+
+        fleet_rows = (
+            available_height + vertical_spacing
+        ) // (
+            alien_h + vertical_spacing)
+
+        return (
+            max(1, fleet_rows),
+            max(1, fleet_columns)
+        )
+        
 
     def _create_alien(self, current_x:int, current_y:int):
         """Create an alien and place it in the fleet."""
