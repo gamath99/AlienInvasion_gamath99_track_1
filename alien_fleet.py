@@ -1,0 +1,59 @@
+import pygame
+from alien import Alien
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from alien_invasion import AlienInvasion
+    
+
+class Alienfleet:
+    """A class to manage the alien fleet."""
+
+    def __init__(self, game: 'AlienInvasion'):
+        """Initialize the alien fleet."""
+        self.game = game
+        self.settings = game.settings
+        self.fleet = pygame.sprite.Group()  # Group to hold all alien sprites
+        self.fleet_direction = self.settings.fleet_direction  
+        self.fleet_drop_speed = self.settings.fleet_drop_speed
+
+        self.create_fleet()  # Create the initial fleet of aliens
+        
+
+    def create_fleet(self):
+        """Create a full fleet of aliens."""
+        alien_h = self.settings.alien_h
+        screen_h = self.settings.screen_h
+
+        fleet_h = self.calculate_fleet_size(alien_h, screen_h)
+
+        fleet_vertical_space = fleet_h * alien_h
+        y_offset = int((screen_h - fleet_vertical_space) // 2)  # Center the fleet vertically
+        
+        current_x = self.settings.screen_w - self.settings.alien_w - 40  # Start from the right side of the screen
+
+        for row in range(fleet_h):
+            current_y = alien_h * row + y_offset
+            self._create_alien(current_x, current_y)
+
+           
+    def calculate_fleet_size(self, alien_h, screen_h):
+        fleet_h = (screen_h // alien_h)
+        
+        if fleet_h % 2 == 0:
+            fleet_h -= 1  # Ensure an odd number of aliens for symmetry
+        else:
+            fleet_h -= 2  # Adjust to ensure symmetry
+        return fleet_h
+
+    def _create_alien(self, current_x:int, current_y:int):
+        """Create an alien and place it in the fleet."""
+        new_alien = Alien(self, current_x, current_y)
+
+        self.fleet.add(new_alien)  # Add the new alien to the fleet group
+    
+    def draw(self):
+        """Draw all aliens in the fleet."""
+        alien:'Alien'
+        for alien in self.fleet:
+            alien.draw_alien()  # Call the draw method for each alien
