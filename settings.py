@@ -30,3 +30,8 @@ class Settings:
         self.bullet_w = 60
         self.bullet_h = 10
         self.bullet_amount = 5
+
+        self.alien_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
+        self.alien_w = 60
+        self.alien_h = 50
+        self.fleet_speed = 1.0
