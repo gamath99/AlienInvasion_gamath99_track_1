@@ -34,6 +34,9 @@ class Alienfleet:
 
         for row in range(fleet_h):
             current_y = alien_h * row + y_offset
+            if row % 2 == 0:
+                continue  # Skip every other row for a staggered effect
+                #current_y += alien_h // 2  # Offset every other row for a staggered effect
             self._create_alien(current_x, current_y)
 
            
