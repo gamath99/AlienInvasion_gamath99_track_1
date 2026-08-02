@@ -33,23 +33,29 @@ class Alienfleet:
         right_margin = self.settings.right_margin
 
         fleet_h, fleet_w = self.calculate_fleet_size(alien_h, screen_h, alien_w, screen_w)
-           
-                
-        half_screen = self.settings.screen_w // 2 # Calculate the vertical center of the screen
-        fleet_vertical_space = (fleet_h * alien_h + (fleet_h -1) * vertical_spacing)  # Total vertical space occupied by the fleet
-        fleet_horizontal_space = (fleet_w * alien_w + (fleet_w - 1) * horizontal_spacing)
-        y_offset = int((screen_h - fleet_vertical_space) // 2)  # Center the fleet vertically
-        x_offset = int(screen_w - fleet_horizontal_space - right_margin)  # Center the fleet horizontally near the right edge
+                    
         
-        # Start from the right side of the screen
-        current_x = self.settings.screen_w - self.settings.alien_w - 40  
+        y_offset, x_offset = self.calculate_offsets(alien_h, alien_w, screen_h, screen_w, horizontal_spacing, vertical_spacing, right_margin, fleet_h, fleet_w)  
 
+        self._create_rectangle_fleet(alien_h, alien_w, horizontal_spacing, vertical_spacing, fleet_h, fleet_w, y_offset, x_offset)
+
+    def _create_rectangle_fleet(self, alien_h, alien_w, horizontal_spacing, vertical_spacing, fleet_h, fleet_w, y_offset, x_offset):
         for col in range(fleet_w):
             for row in range(fleet_h):
                 current_y = (y_offset + row * (alien_h + vertical_spacing))
                 current_x = (x_offset + col *(alien_w + horizontal_spacing))  # Calculate the x position for each alien in the column                
                 
                 self._create_alien(current_x, current_y)
+
+    def calculate_offsets(self, alien_h, alien_w, screen_h, screen_w, horizontal_spacing, vertical_spacing, right_margin, fleet_h, fleet_w):
+        fleet_vertical_space = (fleet_h * alien_h + (fleet_h -1) * vertical_spacing)  # Total vertical space occupied by the fleet
+        fleet_horizontal_space = (fleet_w * alien_w + (fleet_w - 1) * horizontal_spacing)
+        y_offset = int((screen_h - fleet_vertical_space) // 2)  # Center the fleet vertically
+        x_offset = int(screen_w - fleet_horizontal_space - right_margin)  # Center the fleet horizontally near the right edge
+        
+        # Start from the right side of the screen
+        current_x = self.settings.screen_w - self.settings.alien_w - 40
+        return y_offset,x_offset
 
            
     def calculate_fleet_size(self, alien_h, screen_h, alien_w, screen_w):
