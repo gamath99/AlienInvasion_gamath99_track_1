@@ -43,9 +43,11 @@ class Alien(Sprite):
 
         if self.check_edges():
             self.settings.fleet_direction *= -1
+            self.x -= self.settings.fleet_drop_speed # alien drops down when it hits the top or bottom edge of the screen
 
         self.y += temp_speed * self.settings.fleet_direction
         self.rect.y = self.y  # Update the rect position.
+        self.rect.x = self.x  # Update the rect position.
 
     def check_edges(self):
         """Return True if alien is at edge of screen."""
