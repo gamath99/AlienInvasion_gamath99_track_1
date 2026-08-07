@@ -24,6 +24,7 @@ class AlienInvasion:
         """Initialize the game, and create game resources."""
         pygame.init()
         self.settings = Settings()
+        self.settings.initialize_dynamic_settings()
         self.game_stats = GameStats(self.settings.starting_ship_count)
 
         self.screen = pygame.display.set_mode((self.settings.screen_w, self.settings.screen_h))
@@ -89,6 +90,7 @@ class AlienInvasion:
             self._check_game_status()
             
     def _check_game_status(self):
+        """Check the game status and handle game over or level reset."""
         if self.game_stats.ships_left > 0:
             self.game_stats.ships_left -= 1
             self._reset_level()
@@ -102,11 +104,13 @@ class AlienInvasion:
         
     
     def _reset_level(self):
+        """Reset the level by clearing the arsenal and alien fleet, and creating a new fleet."""
         self.ship.arsenal.arsenal.empty()
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
         
     def restart_game(self):
+        """Restart the game by resetting settings, stats, and creating a new fleet."""
         # setting up dynamic Settings
         # reset game stats
         # update HUD scores
@@ -116,6 +120,7 @@ class AlienInvasion:
         pygame.mouse.set_visible (False)
 
     def _update_screen(self):
+        """Update images on the screen, and flip to the new screen."""
         self.screen.blit(self.bg, (0, 0))
         self.ship.draw()
         self.alien_fleet.draw()  #Draw all the alien in the fleet to the screen
@@ -127,6 +132,7 @@ class AlienInvasion:
         pygame.display.flip()
 
     def _check_events(self):
+        """Respond to keypresses and mouse events."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -140,11 +146,13 @@ class AlienInvasion:
                 self._check_button_clicked()
                 
     def _check_button_clicked(self):
+        """Check if the play button is clicked and restart the game if so."""
         mouse_pos = pygame.mouse.get_pos()
         if self.play_button.check_clicked(mouse_pos):
             self.restart_game()
 
     def _check_keyup_events(self, event):
+        """Respond to key releases."""
         pass
         """Respond to key releases."""
         if event.key == pygame.K_UP:
