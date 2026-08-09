@@ -74,7 +74,7 @@ class AlienInvasion:
     def _check_collisions(self):
         #check collision for ship 
         if self.ship.check_collisions(self.alien_fleet.fleet):
-            self._reset_level() 
+            self._check_game_status()  # Check the game status to reset the level or end the game 
             # the ship to recenter
             # subtract one life if possible 
             
@@ -96,6 +96,7 @@ class AlienInvasion:
             # Update game stats level
             self.game_stats.update_level()
             # Update HUD view 
+            self.hud._update_level()
             
     def _check_game_status(self):
         """Check the game status and handle game over or level reset."""
@@ -107,7 +108,7 @@ class AlienInvasion:
             self.game_active = False
 
 
-        print(self.game_stats.ships_left)
+        
        
         
     

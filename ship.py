@@ -41,6 +41,7 @@ class Ship:
         self.arsenal = arsenal 
 
     def _center_ship(self):
+        """Center the ship on the left side of the screen."""
         self.rect.midleft = self.boundaries.midleft
         # Replace the vertical movement to an horizontal movement variables 
         self.y = float(self.rect.y)# Reference to the ship's arsenal for firing bullets
@@ -54,6 +55,7 @@ class Ship:
 
 
     def _update_ship_movement(self):
+        """Update the ship's vertical position based on movement flags."""
         temp_speed = self.settings.ship_speed
 
         if self.moving_up and self.rect.top > 0:
@@ -75,8 +77,15 @@ class Ship:
     
     
     def check_collisions(self, other_group):
-        if pygame.sprite.spritecollideany(self, other_group):
-            self._center_ship()
-            return True
+        """Check whether the ship collides with any alien."""
+        for alien in other_group:
+                if self.rect.colliderect(alien.rect):                                                             
+                    return True
         
         return False
+
+    
+                
+                
+                
+            
