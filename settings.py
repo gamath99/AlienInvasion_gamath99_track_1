@@ -20,6 +20,7 @@ class Settings:
         self.FPS = 60
         self.bg_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'Starbasesnow.png'
         self.difficulty_scale = 1.1
+        self.scores_file = pathlib.Path.cwd() / 'Assets' / 'file' / 'scores.json'
 
         self.ship_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'ship2(no bg).png' 
         self.ship_w = 40
