@@ -48,7 +48,9 @@ class Alienfleet:
 
         self._create_rectangle_fleet(alien_h, alien_w, horizontal_spacing, vertical_spacing, fleet_h, fleet_w, y_offset, x_offset)
 
-    def _create_rectangle_fleet(self, alien_h, alien_w, horizontal_spacing, vertical_spacing, fleet_h, fleet_w, y_offset, x_offset):
+    def _create_rectangle_fleet(self, alien_h, alien_w, horizontal_spacing,
+        vertical_spacing, fleet_h, fleet_w, y_offset, x_offset):
+        """Create a rectangular fleet of aliens."""
         for col in range(fleet_w):
             for row in range(fleet_h):
                 current_y = (y_offset + row * (alien_h + vertical_spacing))
@@ -56,7 +58,9 @@ class Alienfleet:
                 
                 self._create_alien(current_x, current_y)
 
-    def calculate_offsets(self, alien_h, alien_w, screen_h, screen_w, horizontal_spacing, vertical_spacing, right_margin, fleet_h, fleet_w):
+    def calculate_offsets(self, alien_h, alien_w, screen_h, screen_w, horizontal_spacing,
+        vertical_spacing, right_margin, fleet_h, fleet_w):
+        """Calculate the offsets to center the fleet on the screen."""
         fleet_vertical_space = (fleet_h * alien_h + (fleet_h -1) * vertical_spacing)  # Total vertical space occupied by the fleet
         fleet_horizontal_space = (fleet_w * alien_w + (fleet_w - 1) * horizontal_spacing)
         y_offset = int((screen_h - fleet_vertical_space) // 2)  # Center the fleet vertically
@@ -68,6 +72,7 @@ class Alienfleet:
 
            
     def calculate_fleet_size(self, alien_h, screen_h, alien_w, screen_w):
+        """Calculate the number of rows and columns of aliens that can fit on the screen."""
         
         horizontal_spacing = self.settings.fleet_horizontal_spacing
         vertical_spacing = self.settings.fleet_vertical_spacing
@@ -107,6 +112,7 @@ class Alienfleet:
         self.fleet.add(new_alien)  # Add the new alien to the fleet group
         
     def _check_fleet_edges(self):
+        """Respond appropriately if any aliens have reached an edge."""
         alien: Alien
         for alien in self.fleet.sprites():
 
@@ -126,11 +132,13 @@ class Alienfleet:
                 break
 
     def _drop_alien_fleet(self):
+        """Drop the entire alien fleet down by the fleet_drop_speed."""
         for alien in self.fleet.sprites():
             alien.x -= self.fleet_drop_speed
             alien.rect.x = round(alien.x)
 
     def update_fleet(self):
+        """Update the position of the alien fleet and check for edge collisions."""
         self._check_fleet_edges()
         self.fleet.update()  # Update the position of all aliens in the fleet
 
@@ -142,15 +150,18 @@ class Alienfleet:
             alien.draw_alien()  # Call the draw method for each alien
             
     def check_collisions(self, other_group):
+        """Check for collisions between the alien fleet and another group (e.g., bullets)."""
         return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
     
     def check_fleet_left(self):
+        """Check if any alien in the fleet has reached the left edge of the screen."""
         alien: Alien
         for alien in self.fleet:
-            if alien.rect.left >= self.settings.screen_w:
+            if alien.rect.left <= 0:
                 return True
         return False
     
     
     def check_destroyed_status(self):
+        """Check if the alien fleet has been destroyed."""
         return not self.fleet
