@@ -24,6 +24,8 @@ class Settings:
         self.ship_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'ship2(no bg).png' 
         self.ship_w = 40
         self.ship_h = 60
+        self.ship_speed = 5
+        self.starting_ship_count = 3
        
         self.bullet_file = pathlib.Path.cwd() / 'Assets' / 'images' / 'laserBlast.png'
         self.laser_sound = pathlib.Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
@@ -66,6 +68,7 @@ class Settings:
         
         self.fleet_speed = 2
         self.fleet_drop_speed = 40# How quickly the fleet drops down when it hits the top or bottom edge
+        self.alien_points = 50
         
     def increase_difficulty(self):
         """Increase speed settings and alien point values."""
